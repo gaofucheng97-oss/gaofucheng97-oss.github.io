@@ -1,0 +1,92 @@
+:root {
+  --bg:#fffefa;--ink:#172c48;--secondary:#526073;--accent:#284e75;--gold:#b08b4e;
+  --width:1100px;--type:Georgia,"Times New Roman",serif;
+  --display:"Baskerville Old Face",Baskerville,"Times New Roman",serif
+}
+body {border-top:5px solid var(--ink)}
+header {min-height:100px;border-bottom:1px solid #bac2c8}
+.monogram {font:46px/1 var(--display);letter-spacing:-7px;display:flex;padding-bottom:8px}
+.monogram span {position:relative;top:8px;font-size:.92em}
+nav {font-size:18px}
+nav .home {display:block;border-bottom:2px solid var(--gold)}
+.hero {grid-template-columns:1.12fr .96fr;gap:5%;padding:65px 0 64px}
+h1 {font:clamp(48px,6.35vw,84px)/1 var(--display);letter-spacing:-.042em;margin-left:-.025em}
+.bio p {font-size:clamp(18px,1.58vw,21px);line-height:1.62;color:#2c3745}
+.bio strong {font-weight:400;color:var(--accent)}
+.art {mix-blend-mode:multiply}
+.email {margin-top:27px}
+.email span {border-bottom:1px solid #b2c0cf;padding-block:3px}
+.details {column-gap:8%;grid-template-columns:1fr 1fr}
+h2 {display:flex;align-items:center;gap:18px;font:clamp(29px,2.65vw,36px)/1.2 var(--display);letter-spacing:-.025em}
+h2::after {content:"";height:1px;flex:auto;background:#c4ad81}
+.papers {margin-bottom:clamp(36px,4vw,56px)}
+.papers h2 {margin-bottom:9px}
+.papers details {border-bottom:1px solid #d8d9d7}
+.papers summary {cursor:pointer;list-style:none}
+.papers summary::-webkit-details-marker {display:none}
+.papers summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.papers h3 {
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  margin:0;padding-block:19px;font:normal clamp(19px,1.65vw,23px)/1.4 var(--type);
+}
+.abstract-label {
+  display:inline-flex;align-items:center;gap:12px;flex:none;
+  font-size:.82em;font-style:italic;color:var(--accent);
+}
+.abstract-label::after {
+  content:"";width:14px;height:14px;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+}
+.papers details[open] .abstract-label::after {background-size:100% 1.5px,0 0}
+.papers summary:hover .abstract-label {text-decoration:underline;text-underline-offset:4px}
+.abstract {
+  max-width:76ch;padding-bottom:24px;color:#2c3745;
+  font-size:clamp(17px,1.35vw,19px);line-height:1.65;text-wrap:pretty;
+}
+.abstract p+p {margin-top:.8em}
+#education strong {font-weight:normal}
+#education em {color:var(--accent)}
+#education li span {margin-top:3px}
+#teaching li {display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:16px}
+#teaching .module-code {color:var(--accent)}
+#teaching .module-title {grid-column:1/-1;margin-top:5px;text-wrap:pretty}
+#teaching .institution {grid-column:1/-1;color:var(--secondary);font-size:.91em;margin-top:3px}
+#teaching em {grid-area:1/2;color:var(--accent);font-size:.95em;white-space:nowrap}
+@media (max-width:950px) {
+  .details {column-gap:5%}
+  .hero {gap:2%;padding-block:46px}
+  #education em {font-size:.87em}
+}
+@media (max-width:800px) {
+  .hero,.details {grid-template-columns:1fr;gap:39px}
+  .hero {gap:27px;text-align:center}
+  .hero :is(.email,.bio p) {margin-inline:auto}
+  header {min-height:82px}
+  nav {font-size:16px}
+  .monogram {font-size:39px}
+  h1 {font-size:clamp(49px,12.4vw,72px)}
+}
+@media (max-width:580px) {
+  header {min-height:70px}
+  .monogram {font-size:32px;letter-spacing:-5px}
+  nav {font-size:15px}
+  .hero {padding-block:35px}
+  .papers h2 {margin-bottom:3px}
+  .papers h3 {flex-direction:column;gap:8px;padding-block:16px}
+  .abstract-label {font-size:16px;gap:9px}
+  .abstract {padding-bottom:20px}
+}
+@media (max-width:380px) {nav {font-size:13px}}
+
+.portrait {
+  display:block;justify-self:center;width:clamp(212px,21vw,272px);height:auto;
+  aspect-ratio:4/5;object-fit:cover;object-position:50% 75%;
+  border:7px solid var(--bg);outline:1px solid #bcaa8b;
+}
+footer.wrap {display:flex;align-items:center;justify-content:center;gap:24px;padding:0 0 35px}
+footer::before,footer::after {content:"";height:1px;background:#d8d9d7;flex:1}
+footer .art {width:124px;margin:0}
+@media (max-width:800px) {
+  .portrait {grid-row:1;width:175px}
+}
